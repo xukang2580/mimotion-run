@@ -1,0 +1,22 @@
+name: 每日正午刷步数
+on:
+  schedule:
+    - cron: '6 4 * * *'   # UTC 04:06 = 北京时间 12:06
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run
+        env:
+          CONFIG: ${{ secrets.BRUSH_CONFIG }}
+        run: |
+          pip install --upgrade pip
+          pip3 install requests
+          python3 main.py
