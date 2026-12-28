@@ -256,7 +256,19 @@ class MiMotion():
             print(f'步数范围初始化失败: {e}，使用默认值')
             min_step, max_step = 10000, 19999
     
-        step = str(random.randint(min_step, max_step))
+        # 支持固定步数 FIXED_STEP / 指定范围 RANGE_STEP（二者均不随时间缩放）
+        fixed_step = self.check_item.get("FIXED_STEP")
+        range_step = self.check_item.get("RANGE_STEP")
+        if fixed_step is not None:
+            step = str(int(fixed_step))
+        elif range_step is not None:
+            _lo, _hi = str(range_step).split("-")
+            _lo, _hi = int(_lo), int(_hi)
+            if _lo > _hi:
+                _lo, _hi = _hi, _lo
+            step = str(random.randint(_lo, _hi))
+        else:
+            step = str(random.randint(min_step, max_step))
     
         # ---------- 3. 登录 ----------
         login_token, userid, app_token = self.login(user, password)
