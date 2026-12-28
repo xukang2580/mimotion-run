@@ -1,7 +1,7 @@
 name: 每日正午刷步数
 on:
   schedule:
-    - cron: '6 4 * * *'   # UTC 04:06 = 北京时间 12:06
+    - cron: '6 4 * * *'
   workflow_dispatch:
     inputs:
       step:
@@ -25,4 +25,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip3 install requests
+          if [ -n "$MANUAL_STEP" ]; then
+            export CONFIG=$(python3 -c 'import os,json; d=json.loads(os.environ["CONFIG"]); [i.update({"FIXED_STEP":int(os.environ["MANUAL_STEP"])}) for i in d.get("MIMOTION",[])]; print(json.dumps(d,ensure_ascii=False))')
+          fi
           python3 main.py
