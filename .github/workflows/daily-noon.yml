@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '6 4 * * *'   # UTC 04:06 = 北京时间 12:06
   workflow_dispatch:
+    inputs:
+      step:
+        description: '手动指定步数（留空则用 10310-16321 随机）'
+        required: false
+        default: ''
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,6 +21,7 @@ jobs:
       - name: Run
         env:
           CONFIG: ${{ secrets.BRUSH_CONFIG }}
+          MANUAL_STEP: ${{ github.event.inputs.step }}
         run: |
           pip install --upgrade pip
           pip3 install requests
